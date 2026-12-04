@@ -1,0 +1,11 @@
+
+config.ini
+.env
+
+__pycache__/
+*.pyc
+venv/
+.venv/
+.vscode/
+.idea/
+.DS_Store
