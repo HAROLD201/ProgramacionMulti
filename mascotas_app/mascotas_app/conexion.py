@@ -5,7 +5,7 @@ from pathlib import Path
 import mysql.connector
 from mysql.connector import Error
 
-RUTA_CONFIG = Path(__file__).resolve().parent / "config.example.ini"
+RUTA_CONFIG = Path(__file__).resolve().parent / "config.ini"
 
 
 class Conexion:
@@ -14,7 +14,7 @@ class Conexion:
 
         if not cfg.read(ruta):
             raise FileNotFoundError(
-                "No se encontro el archivo config.example.ini."
+                "No se encontro el archivo config.ini."
             )
 
         self.params = dict(cfg["mysql"])
