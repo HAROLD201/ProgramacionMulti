@@ -2,6 +2,8 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from conexion import Conexion
 from dueno import Dueno
+from vacunas import VentanaVacunas, ConexionDB
+
 
 class App:
     def __init__(self, ventana):
@@ -11,6 +13,7 @@ class App:
         self.ventana.resizable(False, False)
 
         self.db = None
+        self.db_vacunas = None
         self.dueno = None
 
         self.ventana.protocol("WM_DELETE_WINDOW", self.cerrar)
@@ -39,7 +42,7 @@ class App:
             ventana,
             text="Gestionar Vacunas",
             width=25,
-            command=lambda: self.pronto("Vacunas")
+            command=self.abrir_vacunas
         ).pack(pady=8)
 
         tk.Button(
@@ -67,6 +70,11 @@ class App:
 
         return self.dueno
 
+    def obtener_conexion_vacunas(self):
+        if self.db_vacunas is None:
+            self.db_vacunas = ConexionDB()
+        return self.db_vacunas
+
     def probar_conexion(self):
         try:
             self.obtener_dueno().listar()
@@ -74,6 +82,13 @@ class App:
                 "Conexion",
                 "Conexion exitosa a Hostinger."
             )
+        except Exception as e:
+            messagebox.showerror("Error", str(e))
+
+    def abrir_vacunas(self):
+        try:
+            conexion_db = self.obtener_conexion_vacunas()
+            VentanaVacunas(self.ventana, conexion_db)
         except Exception as e:
             messagebox.showerror("Error", str(e))
 
@@ -319,6 +334,7 @@ class App:
             self.db.cerrar()
 
         self.ventana.destroy()
+
 
 if __name__ == "__main__":
     ventana = tk.Tk()
