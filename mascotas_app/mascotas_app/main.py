@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from conexion import Conexion
 from dueno import Dueno
+from mascotas import VentanaMascotas
 from vacunas import VentanaVacunas, ConexionDB
 from reportes import VentanaReporte
 
@@ -36,7 +37,7 @@ class App:
             ventana,
             text="Gestionar Mascotas",
             width=25,
-            command=lambda: self.pronto("Mascotas")
+            command=self.abrir_mascotas
         ).pack(pady=8)
 
         tk.Button(
@@ -83,9 +84,12 @@ class App:
                 "Conexion",
                 "Conexion exitosa a Hostinger."
             )
-        except Exception as e:
-            messagebox.showerror("Error", str(e))
 
+            self.obtener_dueno()
+            VentanaMascotas(self.ventana, self.db)
+        except Exception as e:
+            messagebox.showerror("Error", str(e))       
+    
     def abrir_vacunas(self):
         try:
             conexion_db = self.obtener_conexion_vacunas()
@@ -348,3 +352,5 @@ if __name__ == "__main__":
     ventana = tk.Tk()
     app = App(ventana)
     ventana.mainloop()
+
+    
