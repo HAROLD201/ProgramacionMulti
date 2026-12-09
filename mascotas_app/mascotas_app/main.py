@@ -3,6 +3,7 @@ from tkinter import ttk, messagebox
 from conexion import Conexion
 from dueno import Dueno
 from vacunas import VentanaVacunas, ConexionDB
+from reportes import VentanaReporte
 
 
 class App:
@@ -49,7 +50,7 @@ class App:
             ventana,
             text="Generar Reporte",
             width=25,
-            command=lambda: self.pronto("Reporte")
+            command=self.abrir_reportes
         ).pack(pady=8)
 
         tk.Button(
@@ -89,6 +90,13 @@ class App:
         try:
             conexion_db = self.obtener_conexion_vacunas()
             VentanaVacunas(self.ventana, conexion_db)
+        except Exception as e:
+            messagebox.showerror("Error", str(e))
+
+    def abrir_reportes(self):
+        try:
+            conexion_db = self.obtener_conexion_vacunas()
+            VentanaReporte(self.ventana, conexion_db)
         except Exception as e:
             messagebox.showerror("Error", str(e))
 
