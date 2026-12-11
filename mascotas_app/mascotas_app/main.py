@@ -77,6 +77,13 @@ class App:
             self.db_vacunas = ConexionDB()
         return self.db_vacunas
 
+    def abrir_mascotas(self):
+        try:
+            self.obtener_dueno()
+            VentanaMascotas(self.ventana, self.db)
+        except Exception as e:
+            messagebox.showerror("Error", str(e))
+
     def probar_conexion(self):
         try:
             self.obtener_dueno().listar()
@@ -84,9 +91,6 @@ class App:
                 "Conexion",
                 "Conexion exitosa a Hostinger."
             )
-
-            self.obtener_dueno()
-            VentanaMascotas(self.ventana, self.db)
         except Exception as e:
             messagebox.showerror("Error", str(e))       
     
